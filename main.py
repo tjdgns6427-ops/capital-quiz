@@ -227,6 +227,8 @@ if __name__ == "__main__":
         game = QuizGame()
         game.run()
     except (KeyboardInterrupt, EOFError):
-        print(
-            "\n\n⚠️ 사용자에 의해 프로그램이 강제 종료되었습니다. 안녕히 가세요!"
-        )
+        print("\n\n⚠️ 사용자에 의해 프로그램이 강제 종료되었습니다.")
+        if 'game' in locals():
+            game.save_state()
+            print("💾 종료 전 현재 상태 및 최고 점수를 안전하게 저장했습니다.")
+        print("안녕히 가세요!")
